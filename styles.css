@@ -1,0 +1,177 @@
+/* General layout */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f9f9f9, #eaeaea);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Chat container */
+#chat {
+  width: 100%;
+  max-width: 600px;
+  height: 70vh;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid indigo;
+}
+
+/* Messages */
+.msg {
+  max-width: 80%;
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.4;
+  font-size: 15px;
+  word-wrap: break-word;
+}
+
+.user {
+  align-self: flex-end;
+  background: #0078ff;
+  color: white;
+  border-bottom-right-radius: 0;
+}
+
+.ai {
+  align-self: flex-start;
+  background: #f1f1f1;
+  color: #333;
+  border-bottom-left-radius: 0;
+}
+
+/* Controls */
+#controls {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+#message {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+#micBtn {
+  background: #ff3b30;
+  color: white;
+}
+
+#controls button:nth-child(2) {
+  background: #0078ff;
+  color: white;
+}
+
+/* Typing indicator */
+.typing {
+  display: inline-block;
+  padding: 10px 14px;
+  background: #f1f1f1;
+  border-radius: 12px;
+  margin: 5px 0;
+}
+
+.typing span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  background: #999;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% { opacity: .2; }
+  20% { opacity: 1; }
+  100% { opacity: .2; }
+}
+
+/* 📱 Mobile responsiveness */
+@media screen and (max-width: 768px) {
+  body {
+    height: auto;
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  #chat {
+    height: 60vh;
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  #controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #message {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* 📱 Small phones */
+@media screen and (max-width: 480px) {
+  #chat {
+    height: 55vh;
+    font-size: 13px;
+  }
+
+  .msg {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  #message {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
